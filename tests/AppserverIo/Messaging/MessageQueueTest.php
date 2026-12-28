@@ -29,7 +29,7 @@ namespace AppserverIo\Messaging;
  * @link      https://github.com/appserver-io/messaging
  * @link      http://www.appserver.io
  */
-class MessageQueueTest extends \PHPUnit_Framework_TestCase
+class MessageQueueTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -50,9 +50,9 @@ class MessageQueueTest extends \PHPUnit_Framework_TestCase
      * Initializes the method we wan to test.
      *
      * @return void
-     * @see \PHPUnit_Framework_TestCase::setUp()
+     * @see \PHPUnit\Framework\TestCase::setUp()
      */
-    protected function setUp()
+    protected function setUp(): void
     {
         $this->messageQueue = MessageQueue::createQueue(MessageQueueTest::NAME);
     }

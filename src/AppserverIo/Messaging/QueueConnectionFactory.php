@@ -49,7 +49,7 @@ class QueueConnectionFactory
      *
      * @return \AppserverIo\Messaging\QueueConnection The singleton instance
      */
-    public static function createQueueConnection($appName = '', PropertiesInterface $properties = null)
+    public static function createQueueConnection($appName = '', ?PropertiesInterface $properties = null)
     {
         return new QueueConnection($appName, $properties);
     }

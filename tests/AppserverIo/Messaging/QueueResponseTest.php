@@ -29,7 +29,7 @@ namespace AppserverIo\Messaging;
  * @link      https://github.com/appserver-io/messaging
  * @link      http://www.appserver.io
  */
-class QueueResponseTest extends \PHPUnit_Framework_TestCase
+class QueueResponseTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -43,9 +43,9 @@ class QueueResponseTest extends \PHPUnit_Framework_TestCase
      * Initializes the method we wan to test.
      *
      * @return void
-     * @see \PHPUnit_Framework_TestCase::setUp()
+     * @see \PHPUnit\Framework\TestCase::setUp()
      */
-    protected function setUp()
+    protected function setUp(): void
     {
         $this->queueResponse = new QueueResponse(MessageQueueProtocol::STATUS_CODE_OK, 'test');
     }

@@ -20,7 +20,7 @@
 
 namespace AppserverIo\Messaging;
 
-use Rhumsaa\Uuid\Uuid;
+use Ramsey\Uuid\Uuid;
 
 /**
  * The implementation for sending a message containing

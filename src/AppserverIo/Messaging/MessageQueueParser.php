@@ -66,7 +66,7 @@ class MessageQueueParser
         switch ($messageType) {
 
             case MessageQueueProtocol::MESSAGE_TYPE_MSG:
-                return (integer) $contentLength;
+                return (int) $contentLength;
 
             default:
                 throw new MessageQueueException(sprintf('Found invalid message type %s', $messageType));

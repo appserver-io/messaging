@@ -59,8 +59,8 @@ class QueueSession
     {
         // initialize the internal connection
         $this->connection = $connection;
-        // generate and return the unique session id
-        return $this->id = md5(uniqid(rand(), true));
+        // generate the unique session id
+        $this->id = md5(uniqid(rand(), true));
     }
 
     /**
