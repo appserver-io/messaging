@@ -20,8 +20,8 @@
 
 namespace AppserverIo\Messaging;
 
-use Guzzle\Http\Client;
-use Guzzle\Http\Exception\CurlException;
+use GuzzleHttp\Client;
+use GuzzleHttp\Exception\ConnectException;
 use AppserverIo\Psr\Pms\MessageInterface;
 use AppserverIo\Properties\PropertiesInterface;
 use AppserverIo\Properties\Properties;
@@ -38,6 +38,13 @@ use AppserverIo\Messaging\Utils\PropertyKeys;
  */
 class QueueConnection
 {
+
+    /**
+     * The properties.
+     *
+     * @var mixed
+     */
+    protected $properties;
 
     /**
      * The default transport to use.
@@ -113,7 +120,7 @@ class QueueConnection
      * @param string                                      $appName    Name of the webapp using this client connection
      * @param \AppserverIo\Properties\PropertiesInterface $properties The properties containing the connection parameters
      */
-    public function __construct($appName = '', PropertiesInterface $properties = null)
+    public function __construct($appName = '', ?PropertiesInterface $properties = null)
     {
 
         // set the application name
@@ -238,7 +245,7 @@ class QueueConnection
      */
     public function connect()
     {
-        $this->client = new Client($this->getBaseUrl());
+        $this->client = new Client(array('base_uri' => $this->getBaseUrl()));
     }
 
     /**
@@ -286,13 +293,11 @@ class QueueConnection
         while ($retry) {
             try {
                 // send a POST request
-                $request = $this->getSocket()->post($this->getPath(), array('timeout' => 5));
-                $request->setBody($packed);
-                $response = $request->send();
+                $response = $this->getSocket()->post($this->getPath(), array('timeout' => 5, 'body' => $packed));
 
                 $retry = false;
 
-            } catch (CurlException $ce) {
+            } catch (ConnectException $ce) {
                 $maxRetries++;
                 if ($maxRetries >= 5) {
                     $retry = false;
@@ -303,7 +308,7 @@ class QueueConnection
 
         // check if we should validate the response
         if ($validateResponse && $response->getStatusCode() !== 200) {
-            throw new \Exception($response->getBody());
+            throw new \Exception((string) $response->getBody());
         }
     }
 

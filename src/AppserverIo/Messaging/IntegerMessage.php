@@ -20,7 +20,7 @@
 
 namespace AppserverIo\Messaging;
 
-use Rhumsaa\Uuid\Uuid;
+use Ramsey\Uuid\Uuid;
 
 /**
  * The implementation for sending a message containing data encapsulated in a Integer.
@@ -63,7 +63,7 @@ class IntegerMessage extends AbstractMessage
         parent::__construct();
 
         // check if we've an integer passed
-        if (is_integer($message) === false) {
+        if (is_int($message) === false) {
             throw new \Exception(sprintf('Message \'%s\' is not a valid integer', $message));
         }
 

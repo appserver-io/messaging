@@ -12,17 +12,17 @@
         }
     ],
     "require": {
-        "php": ">=5.4.0",
-        "rhumsaa/uuid": "~2.4",
-        "guzzle/guzzle": "3.9.*",
-        "appserver-io/properties": "~2.0",
-        "appserver-io-psr/epb": "~7.0",
-        "appserver-io-psr/pms": "~2.0",
-        "appserver-io-psr/socket": "~1.0",
-        "appserver-io-psr/application": "~1.0"
+        "php": ">=8.2",
+        "ramsey/uuid": "^4.7",
+        "guzzlehttp/guzzle": "^7.8",
+        "appserver-io/properties": "^4.0",
+        "appserver-io-psr/epb": "^8.0",
+        "appserver-io-psr/pms": "^3.0",
+        "appserver-io-psr/socket": "^2.0",
+        "appserver-io-psr/application": "^2.0"
     },
     "require-dev": {
-        "appserver-io/build": "~1.0"
+        "phpunit/phpunit": "^10.5"
     },
     "autoload": {
         "psr-0": {

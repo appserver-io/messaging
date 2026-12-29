@@ -29,7 +29,7 @@ namespace AppserverIo\Messaging;
  * @link      https://github.com/appserver-io/messaging
  * @link      http://www.appserver.io
  */
-class StringMessageTest extends \PHPUnit_Framework_TestCase
+class StringMessageTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -57,9 +57,9 @@ class StringMessageTest extends \PHPUnit_Framework_TestCase
      * Initializes the instance we want to run the testcases for.
      *
      * @return void
-     * @see \PHPUnit_Framework_TestCase::setUp()
+     * @see \PHPUnit\Framework\TestCase::setUp()
      */
-    public function setUp()
+    public function setUp(): void
     {
         $this->stringMessage = new StringMessage(StringMessageTest::EXAMPLE_STRING);
     }
